@@ -5,9 +5,12 @@ This guide assumes you are on Windows.
 (If you know how to download a file on GitHub and run a command, or are on Linux, you probably don't need all of this guide).
 
 Setup:
-- You will need [Python 3.9+](https://www.python.org/downloads/) and aiohttp (`pip install aiohttp`)
+- You will need [Python 3.9+](https://www.python.org/downloads/) and aiohttp (see below)
+- If you are installing Python for the first time, make sure to tick the `Add Python to PATH` option
 - Download the `download.py` script (go [here](https://raw.githubusercontent.com/AT0myks/reolink-fw-archive/main/download.py), right click, save as)
-- Go where you downloaded the file and open a terminal (shift+right click an empty space, open Windows terminal/command window here, or `cd` your way to it)
+- In file explorer, go where you downloaded the script
+- There, open a terminal: with no file highlighted, shift+right click an empty space, and click open command prompt here (or PowerShell if you prefer, or you can also `cd` your way to it if you know how)
+- Run `pip install aiohttp`
 - Run `python download.py -h` to see if everything works. It should display the script's help
 
 How to use the script:
@@ -28,5 +31,7 @@ How it works:
 
 Notes:
 - If the file type cannot be determined, the extension will default to `pakorzip`
+- If you change the name of a file or folder, it will be considered missing and will be downloaded again if you re run the script
+- Only firmwares will be downloaded, not the changelogs and notes
 - On Windows if you see a lot of `RuntimeError: Event loop is closed` errors you can ignore them, they are aiohttp bugs
 - At the time of writing there are 390 firmwares for a total of a little bit more than 7 gigabytes
